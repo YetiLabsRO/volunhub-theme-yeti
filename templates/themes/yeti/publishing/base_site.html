@@ -14,8 +14,8 @@ without navigation.{% endcomment %}
     <title>{% block title %}{{ page.title }}{% endblock %}{% firstof cfg.site_title "Blogu' lu' Yeti" as site_title %} — {{ site_title }}</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'themes/yeti/css/fonts.css' %}">
-    <link rel="stylesheet" href="{% static 'themes/yeti/css/theme.css' %}">
+    <link rel="stylesheet" href="{% theme_static 'css/fonts.css' %}">
+    <link rel="stylesheet" href="{% theme_static 'css/theme.css' %}">
     <style>
         :root {
             {{ cfg.tokens_css }}
@@ -39,7 +39,7 @@ without navigation.{% endcomment %}
                 {% if cfg.logo_image %}
                     {% image cfg.logo_image max-400x400 alt="" class="yeti-logo" %}
                 {% else %}
-                    <img class="yeti-logo" src="{% static 'themes/yeti/img/logo.png' %}" alt="" width="248" height="248">
+                    <img class="yeti-logo" src="{% theme_static 'img/logo.png' %}" alt="" width="248" height="248">
                 {% endif %}
             </a>
             <p class="yeti-site-title"><a href="/" rel="home">{% firstof cfg.site_title "Blogu' lu' Yeti" %}</a></p>
