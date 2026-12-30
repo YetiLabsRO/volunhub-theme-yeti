@@ -20,19 +20,15 @@ static/themes/yeti/img/logo.png              logo implicit (suprascris de cheia 
 
 ## Previzualizare locală
 
-Din repository-ul VolunHub, cu mediul activat:
+Din depozitul `volunhub`, cu `DEBUG` pornit: `python manage.py theme_dev /cale/către/acest/depozit`.
+Apoi, pe pagina site-ului din VolunHub, cardul „Copii locale de teme” → „Previzualizează”. Doar tu vezi
+previzualizarea; tema site-ului nu se schimbă. Se anulează cu aceeași comandă și `--remove`.
 
-```bash
-python manage.py theme_preview /calea/către/yeti
-# Site-uri -> editează site-ul -> Temă vizuală = „Blogu' lu' Yeti”, apoi:
-python manage.py runserver 8003
-# la final:
-python manage.py theme_preview /calea/către/yeti --remove
-```
+## O versiune nouă
 
-## Publicare
+1. Crește `version` din `theme.toml` (`MAJOR.MINOR.PATCH`); un număr folosit nu se refolosește.
+2. Fă commit, apoi un tag cu același număr: `vX.Y.Z`.
+3. Trimite tag-ul. VolunHub publică versiunea, iar site-urile care urmăresc tema trec la ea dacă toate paginile
+   lor pot fi afișate.
 
-1. Urcă directorul pe GitHub (`volunhub-theme-yeti`): `theme.toml` trebuie să fie în rădăcina repository-ului.
-2. Pune un tag SemVer care să coincidă cu `version` din `theme.toml`: `git tag v0.1.0 && git push --tags`.
-3. În VolunHub, `/publicare/teme/` -> lipește adresa repository-ului și alege tag-ul.
-4. Rulează `collectstatic` o dată, apoi alege tema în formularul Site-ului.
+Ghidul complet este în depozitul `volunhub`: `docs/themes/authoring.md`.
